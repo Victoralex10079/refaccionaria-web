@@ -8,7 +8,7 @@
   <meta name="description" content="Explora el catálogo digital de HBO Motos. Refacciones y accesorios de alta calidad: Aceites, Cascos, Bujías, Llantas, Balatas y más. Consulta disponibilidad por WhatsApp.">
   
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1.1">
   
   <!-- FontAwesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -80,10 +80,77 @@
           </div>
         </div>
 
-        <!-- Visual / Render Hero -->
+        <!-- Visual / Render Hero (Explorador Técnico) -->
         <div class="hero-visual">
           <div class="hero-frame">
-            <img src="assets/hero-bike-red.png" alt="HBO Motos Sport Design" class="hero-image">
+            <div class="interactive-scanner">
+              
+              <!-- Silueta Vectorial de Motocicleta -->
+              <svg viewBox="0 0 100 60" class="scanner-bike-svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Rueda trasera -->
+                <circle cx="22" cy="42" r="10" stroke-dasharray="3,3" />
+                <circle cx="22" cy="42" r="7" />
+                <circle cx="22" cy="42" r="1.5" fill="currentColor" />
+                <!-- Rueda delantera -->
+                <circle cx="78" cy="42" r="10" stroke-dasharray="3,3" />
+                <circle cx="78" cy="42" r="7" />
+                <circle cx="78" cy="42" r="1.5" fill="currentColor" />
+                <!-- Chasis y Estructura -->
+                <path d="M22 42l14-14h24l18 14" />
+                <path d="M78 42L67 18H56" />
+                <!-- Motor central -->
+                <rect x="38" y="30" width="16" height="12" rx="1" fill="currentColor" opacity="0.08" />
+                <path d="M42 30l-2-6h12" />
+                <circle cx="46" cy="36" r="3" stroke-width="1" />
+                <!-- Asiento y Tanque -->
+                <path d="M24 24c8-6 16-6 24-2l12-2c2-1 3-5 3-5l-8-7H40L24 24z" fill="currentColor" opacity="0.1" />
+                <!-- Manubrio y Faro -->
+                <path d="M67 18l-3-3M67 18l6 2M73 20l4-2M66 13h4" />
+                <!-- Escape -->
+                <path d="M24 43l12-3 8 2" stroke-width="1.8" />
+              </svg>
+
+              <!-- Nodo 1: Motor y Combustión -->
+              <div class="scanner-node node-motor" style="top: 52%; left: 45%;" data-target-category="Aceite">
+                <div class="node-pulse"></div>
+                <div class="node-dot"></div>
+                <div class="node-tooltip">
+                  <strong>MOTOR Y COMBUSTIÓN</strong>
+                  <span>ACEITE, BUJÍAS Y FILTROS. Consultar disponibilidad por WhatsApp.</span>
+                </div>
+              </div>
+
+              <!-- Nodo 2: Sistema de Frenos -->
+              <div class="scanner-node node-frenos" style="top: 66%; left: 78%;" data-target-category="Balatas">
+                <div class="node-pulse"></div>
+                <div class="node-dot"></div>
+                <div class="node-tooltip">
+                  <strong>SISTEMA DE FRENOS</strong>
+                  <span>BALATAS, CABLES Y DISCOS. Consultar disponibilidad por WhatsApp.</span>
+                </div>
+              </div>
+
+              <!-- Nodo 3: Tren de Arrastre -->
+              <div class="scanner-node node-arrastre" style="top: 65%; left: 22%;" data-target-category="Cadenas">
+                <div class="node-pulse"></div>
+                <div class="node-dot"></div>
+                <div class="node-tooltip">
+                  <strong>TREN DE ARRASTRE</strong>
+                  <span>CADENAS, CÁMARAS Y RINES. Consultar disponibilidad por WhatsApp.</span>
+                </div>
+              </div>
+
+              <!-- Nodo 4: Iluminación y Eléctrico -->
+              <div class="scanner-node node-electrico" style="top: 28%; left: 71%;" data-target-category="Faros">
+                <div class="node-pulse"></div>
+                <div class="node-dot"></div>
+                <div class="node-tooltip">
+                  <strong>ILUMINACIÓN Y ELÉCTRICO</strong>
+                  <span>FOCOS, FAROS Y CALAVERAS. Consultar disponibilidad por WhatsApp.</span>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
 
@@ -361,6 +428,6 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="app.js"></script>
+  <script src="app.js?v=1.1"></script>
 </body>
 </html>

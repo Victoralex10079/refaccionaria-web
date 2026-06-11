@@ -247,7 +247,7 @@ function getProductSVG(category) {
   const baseSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="product-placeholder-svg" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">`;
   let paths = "";
 
-  switch(category) {
+  switch (category) {
     case "Aceite":
       paths = `
         <path d="M16 28h32v24H16z" />
@@ -400,9 +400,9 @@ function getProductSVG(category) {
 // --- RENDERIZAR CATALOGO DE PRODUCTOS ---
 function renderProducts() {
   productsGrid.innerHTML = "";
-  
+
   let filteredList = PRODUCTS;
-  
+
   // 1. Filtrar por categoría seleccionada
   if (selectedCategory) {
     filteredList = filteredList.filter(p => p.category === selectedCategory);
@@ -410,27 +410,27 @@ function renderProducts() {
   } else {
     filterLabelEl.textContent = "Todas las categorías";
   }
-  
+
   // 2. Filtrar por búsqueda predictiva
   if (searchQuery.trim() !== "") {
     const q = searchQuery.toLowerCase().trim();
-    filteredList = filteredList.filter(p => 
-      p.name.toLowerCase().includes(q) || 
+    filteredList = filteredList.filter(p =>
+      p.name.toLowerCase().includes(q) ||
       p.sku.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q)
     );
   }
-  
+
   // 3. Filtrar por chips de filtro rápido (Todos, Destacados, En Stock)
   if (currentFilter === "destacado") {
     filteredList = filteredList.filter(p => p.featured);
   } else if (currentFilter === "disponible") {
     filteredList = filteredList.filter(p => p.inStock);
   }
-  
+
   // Conteo de elementos
   productCountEl.textContent = filteredList.length;
-  
+
   // Si no hay productos
   if (filteredList.length === 0) {
     productsGrid.innerHTML = `
@@ -443,19 +443,19 @@ function renderProducts() {
     `;
     return;
   }
-  
+
   // Generar tarjetas
   filteredList.forEach((prod, index) => {
     const card = document.createElement("div");
     card.className = "product-card";
     card.style.animationDelay = `${index * 0.04}s`;
-    
+
     const svgIcon = getProductSVG(prod.category);
-    
+
     // Crear mensaje inteligente de consulta de WhatsApp
     const message = `¡Hola! Vi este producto en su catálogo web y quiero confirmar si lo tienen disponible: ${prod.name} (SKU: ${prod.sku}).`;
     const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-    
+
     card.innerHTML = `
       <div>
         <div class="product-badge">${prod.inStock ? 'Disponible' : 'Bajo Pedido'}</div>
@@ -481,7 +481,7 @@ function renderProducts() {
         </a>
       </div>
     `;
-    
+
     productsGrid.appendChild(card);
   });
 }
@@ -491,7 +491,7 @@ function setupArticlesGridEvents() {
   articleItems.forEach(item => {
     item.addEventListener("click", () => {
       const category = item.dataset.category;
-      
+
       // Si ya está seleccionada, deseleccionarla
       if (selectedCategory === category) {
         selectedCategory = null;
@@ -502,15 +502,15 @@ function setupArticlesGridEvents() {
         selectedCategory = category;
         item.classList.add("active");
       }
-      
+
       // Resetear chips rápidos a "Todos"
       const chips = catalogFilters.querySelectorAll(".filter-chip");
       chips.forEach(c => c.classList.remove("active"));
       chips[0].classList.add("active");
       currentFilter = "all";
-      
+
       renderProducts();
-      
+
       // Desplazarse suavemente a catálogo para ver los resultados
       document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
     });
@@ -523,15 +523,15 @@ function resetAllFilters() {
   searchQuery = "";
   searchInput.value = "";
   currentFilter = "all";
-  
+
   // Limpiar clases activas en la cuadrícula de artículos
   articleItems.forEach(item => item.classList.remove("active"));
-  
+
   // Reiniciar chips de filtrado rápido
   const chips = catalogFilters.querySelectorAll(".filter-chip");
   chips.forEach(c => c.classList.remove("active"));
   chips[0].classList.add("active");
-  
+
   renderProducts();
 }
 
@@ -539,21 +539,21 @@ function resetAllFilters() {
 function handleSearchAutocomplete() {
   const query = searchInput.value.toLowerCase().trim();
   searchQuery = query;
-  
+
   if (query.length < 2) {
     autocompleteDropdown.innerHTML = "";
     autocompleteDropdown.classList.remove("active");
     renderProducts();
     return;
   }
-  
+
   // Filtrar coincidencias en base de datos
-  const matches = PRODUCTS.filter(p => 
-    p.name.toLowerCase().includes(query) || 
+  const matches = PRODUCTS.filter(p =>
+    p.name.toLowerCase().includes(query) ||
     p.sku.toLowerCase().includes(query) ||
     p.category.toLowerCase().includes(query)
   ).slice(0, 5); // Máximo 5 sugerencias en dropdown
-  
+
   if (matches.length === 0) {
     autocompleteDropdown.innerHTML = `
       <div style="padding:16px; font-size:12px; color:var(--text-muted); text-align:center;">
@@ -572,13 +572,13 @@ function handleSearchAutocomplete() {
         </div>
         <span class="item-category">${item.category}</span>
       `;
-      
+
       dropItem.addEventListener("click", () => {
         searchInput.value = item.name;
         searchQuery = item.name;
         autocompleteDropdown.innerHTML = "";
         autocompleteDropdown.classList.remove("active");
-        
+
         // Auto-seleccionar y activar el elemento correspondiente en la rejilla de artículos
         selectedCategory = item.category;
         articleItems.forEach(art => {
@@ -588,17 +588,17 @@ function handleSearchAutocomplete() {
             art.classList.remove("active");
           }
         });
-        
+
         renderProducts();
-        
+
         // Desplazar a catálogo
         document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
       });
-      
+
       autocompleteDropdown.appendChild(dropItem);
     });
   }
-  
+
   autocompleteDropdown.classList.add("active");
   renderProducts();
 }
@@ -606,14 +606,14 @@ function handleSearchAutocomplete() {
 // --- CONFIGURAR EVENTOS DE BÚSQUEDA ---
 function setupSearchEvents() {
   searchInput.addEventListener("input", handleSearchAutocomplete);
-  
+
   // Cerrar dropdown al hacer click fuera
   document.addEventListener("click", (e) => {
     if (!searchInput.contains(e.target) && !autocompleteDropdown.contains(e.target)) {
       autocompleteDropdown.classList.remove("active");
     }
   });
-  
+
   // Soporte de tecla Escape
   searchInput.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
@@ -625,12 +625,12 @@ function setupSearchEvents() {
 // --- CONFIGURAR FILTROS RÁPIDOS (CHIPS) ---
 function setupFilterChips() {
   const chips = catalogFilters.querySelectorAll(".filter-chip");
-  
+
   chips.forEach(chip => {
     chip.addEventListener("click", () => {
       chips.forEach(c => c.classList.remove("active"));
       chip.classList.add("active");
-      
+
       currentFilter = chip.dataset.filter;
       renderProducts();
     });
@@ -656,6 +656,27 @@ function setupScrollEffect() {
 // --- EXPOSE RESET GLOBAL ---
 window.resetAllFilters = resetAllFilters;
 
+// --- CONFIGURAR EVENTOS DEL ESCANER INTERACTIVO DEL HERO ---
+function setupTechnicalScannerEvents() {
+  const scannerNodes = document.querySelectorAll(".scanner-node");
+  scannerNodes.forEach(node => {
+    node.addEventListener("click", () => {
+      const category = node.dataset.targetCategory;
+      if (!category) return;
+
+      // Buscar la tarjeta de artículo correspondiente y simular click
+      const articleItem = Array.from(articleItems).find(item => item.dataset.category === category);
+      if (articleItem) {
+        articleItem.click();
+      } else {
+        selectedCategory = category;
+        renderProducts();
+        document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+}
+
 // --- INIT APP ---
 function init() {
   renderProducts();
@@ -663,6 +684,7 @@ function init() {
   setupSearchEvents();
   setupFilterChips();
   setupScrollEffect();
+  setupTechnicalScannerEvents();
 }
 
 // Ejecutar al cargar DOM
