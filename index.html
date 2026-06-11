@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>HBO Motos | Refacciones y Accesorios de Motocicletas</title>
+  <meta name="description" content="Explora el catálogo digital de HBO Motos. Refacciones y accesorios de alta calidad: Aceites, Cascos, Bujías, Llantas, Balatas y más. Consulta disponibilidad por WhatsApp.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER FLOTANTE -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      
+      <!-- Logo -->
+      <a href="#" class="logo" id="logo">
+        <div class="logo-icon"></div>
+        HBO<span>Motos</span>
+      </a>
+
+      <!-- Buscador Predictivo (Centro) -->
+      <div class="search-wrapper">
+        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-bar" 
+          placeholder="¿Qué pieza buscas hoy? (ej: aceite, casco, balatas...)"
+          autocomplete="off"
+        >
+        <!-- Sugerencias autocompletadas -->
+        <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+      </div>
+
+      <!-- Botón Rápido WhatsApp (Derecha) -->
+      <a 
+        href="https://wa.me/528182714610?text=Hola%20HBO%20Motos!%20Quiero%20hacer%20una%20consulta." 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="whatsapp-btn-header"
+        id="headerWhatsappBtn"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.729-1.457L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.411 1.453 5.441 0 9.864-4.42 9.867-9.861.002-2.637-1.019-5.114-2.875-6.973-1.857-1.859-4.331-2.88-6.967-2.881-5.448 0-9.88 4.417-9.883 9.858-.001 1.947.509 3.848 1.479 5.471L1.13 21.03l4.578-1.201c1.558.851 3.3 1.298 4.939 1.299zm10.743-7.402c-.29-.145-1.714-.847-1.979-.942-.266-.097-.459-.145-.653.146-.193.29-.748.942-.917 1.135-.169.193-.338.217-.627.072-2.317-1.161-3.35-1.662-4.717-4.002-.16-.275-.08-.423.059-.562.124-.125.29-.338.435-.507.145-.169.193-.29.29-.483.097-.193.048-.361-.024-.507-.072-.145-.653-1.571-.895-2.151-.236-.569-.475-.492-.653-.502-.169-.008-.362-.01-.555-.01s-.507.072-.772.361c-.266.29-1.013.99-1.013 2.414s1.038 2.8 1.183 2.993c.145.193 2.043 3.12 4.949 4.377.691.299 1.232.478 1.652.612.695.221 1.328.19 1.828.115.558-.084 1.714-.7 1.956-1.374.242-.675.242-1.254.169-1.374-.073-.12-.266-.192-.556-.338z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- SECCIÓN PRINCIPAL -->
+  <main>
+    
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="hero-container">
+        
+        <!-- Contenido Hero -->
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="tag-dot"></span>
+            ENVÍOS A DOMICILIO Y ENTREGA LOCAL
+          </div>
+          <h1 class="hero-title">
+            <span>REFACCIONES LISTAS</span>
+            <span class="highlight">PARA RODAR.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Explora nuestro catálogo digital de motocicletas. Filtra por categoría y confirma disponibilidad al instante por WhatsApp.
+          </p>
+          <div class="hero-actions">
+            <a href="#articulos" class="btn-primary">Explorar Catálogo</a>
+            <a href="#contacto" class="btn-secondary">Ubicación y Horario</a>
+          </div>
+        </div>
+
+        <!-- Visual / Render Hero -->
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/hero-bike-red.png" alt="HBO Motos Sport Design" class="hero-image">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: CATÁLOGO DE ARTÍCULOS (DOS COLUMNAS) -->
+    <section class="articles-section" id="articulos">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-subtitle">Categorías</span>
+          <h2 class="section-title">Artículos en Inventario</h2>
+        </div>
+        <p class="section-info-text">
+          Haz clic en cualquier categoría del catálogo para filtrar los productos y consultar su disponibilidad de manera inmediata.
+        </p>
+      </div>
+
+      <!-- Cuadrícula de Artículos -->
+      <div class="articles-grid">
+        
+        <!-- Columna Refacciones -->
+        <div class="article-col">
+          <div class="article-col-header refacciones">
+            <h3>Refacciones</h3>
+            <p>Piezas mecánicas y eléctricas esenciales</p>
+          </div>
+          <div class="article-list">
+            <div class="article-item" data-category="Aceite">
+              <div class="article-item-icon"><i class="fa-solid fa-oil-can"></i></div>
+              <h4>Aceite</h4>
+            </div>
+            <div class="article-item" data-category="Filtros">
+              <div class="article-item-icon"><i class="fa-solid fa-filter"></i></div>
+              <h4>Filtros</h4>
+            </div>
+            <div class="article-item" data-category="Bujías">
+              <div class="article-item-icon"><i class="fa-solid fa-bolt"></i></div>
+              <h4>Bujías</h4>
+            </div>
+            <div class="article-item" data-category="Baleros">
+              <div class="article-item-icon"><i class="fa-solid fa-circle-dot"></i></div>
+              <h4>Baleros</h4>
+            </div>
+            <div class="article-item" data-category="Cámaras">
+              <div class="article-item-icon"><i class="fa-solid fa-circle"></i></div>
+              <h4>Cámaras</h4>
+            </div>
+            <div class="article-item" data-category="Balatas">
+              <div class="article-item-icon"><i class="fa-solid fa-compact-disc"></i></div>
+              <h4>Balatas</h4>
+            </div>
+            <div class="article-item" data-category="Cadenas">
+              <div class="article-item-icon"><i class="fa-solid fa-link"></i></div>
+              <h4>Cadenas</h4>
+            </div>
+            <div class="article-item" data-category="Pilas">
+              <div class="article-item-icon"><i class="fa-solid fa-battery-three-quarters"></i></div>
+              <h4>Pilas</h4>
+            </div>
+            <div class="article-item" data-category="Llantas">
+              <div class="article-item-icon"><i class="fa-solid fa-circle-notch"></i></div>
+              <h4>Llantas</h4>
+            </div>
+            <div class="article-item" data-category="Rines">
+              <div class="article-item-icon"><i class="fa-solid fa-ring"></i></div>
+              <h4>Rines</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Accesorios -->
+        <div class="article-col">
+          <div class="article-col-header accesorios">
+            <h3>Accesorios</h3>
+            <p>Estilo, iluminación y protección para ti y tu moto</p>
+          </div>
+          <div class="article-list">
+            <div class="article-item" data-category="Calaveras">
+              <div class="article-item-icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <h4>Calaveras</h4>
+            </div>
+            <div class="article-item" data-category="Focos">
+              <div class="article-item-icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <h4>Focos</h4>
+            </div>
+            <div class="article-item" data-category="Cascos">
+              <div class="article-item-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+              <h4>Cascos</h4>
+            </div>
+            <div class="article-item" data-category="Manubrios">
+              <div class="article-item-icon"><i class="fa-solid fa-grip-lines"></i></div>
+              <h4>Manubrios</h4>
+            </div>
+            <div class="article-item" data-category="Guantes">
+              <div class="article-item-icon"><i class="fa-solid fa-hands"></i></div>
+              <h4>Guantes</h4>
+            </div>
+            <div class="article-item" data-category="Defensas">
+              <div class="article-item-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h4>Defensas</h4>
+            </div>
+            <div class="article-item" data-category="Espejos">
+              <div class="article-item-icon"><i class="fa-solid fa-arrows-left-right"></i></div>
+              <h4>Espejos</h4>
+            </div>
+            <div class="article-item" data-category="Sliders">
+              <div class="article-item-icon"><i class="fa-solid fa-circle"></i></div>
+              <h4>Sliders</h4>
+            </div>
+            <div class="article-item" data-category="Faros">
+              <div class="article-item-icon"><i class="fa-solid fa-sun"></i></div>
+              <h4>Faros</h4>
+            </div>
+            <div class="article-item" data-category="Salpicaderas">
+              <div class="article-item-icon"><i class="fa-solid fa-umbrella"></i></div>
+              <h4>Salpicaderas</h4>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE PRODUCTOS INTERACTIVOS -->
+    <section class="catalog-section" id="catalogo">
+      
+      <div class="catalog-header-bar">
+        <!-- Conteo de Productos -->
+        <div class="catalog-info">
+          Mostrando <span id="productCount">0</span> refacciones en <span id="filterLabel">Todas las categorías</span>
+        </div>
+
+        <!-- Filtros Rápidos -->
+        <div class="catalog-filters-quick" id="catalogFiltersQuick">
+          <button class="filter-chip active" data-filter="all">Todos</button>
+          <button class="filter-chip" data-filter="destacado">Destacados</button>
+          <button class="filter-chip" data-filter="disponible">En Stock</button>
+        </div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Generado dinámicamente con JavaScript -->
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: MARQUESINA LOOP DE MARCAS -->
+    <section class="brands-marquee-section">
+      <div class="marquee-container">
+        <!-- Lista de marcas original -->
+        <div class="marquee-item brand-repsol">Repsol</div>
+        <div class="marquee-item brand-motul">Motul</div>
+        <div class="marquee-item brand-roda">Roda</div>
+        <div class="marquee-item brand-hok">HOK</div>
+        <div class="marquee-item brand-akron">Akron</div>
+        <div class="marquee-item brand-yamalube">Yamalube</div>
+        <div class="marquee-item brand-sayto">sayto</div>
+        <div class="marquee-item brand-honda">Honda</div>
+        <div class="marquee-item brand-italika">Italika</div>
+        <div class="marquee-item brand-yamaha">Yamaha</div>
+        <div class="marquee-item brand-suzuki">Suzuki</div>
+        <div class="marquee-item brand-ngk">NGK</div>
+        <!-- Duplicación de marcas para animación infinita fluida -->
+        <div class="marquee-item brand-repsol">Repsol</div>
+        <div class="marquee-item brand-motul">Motul</div>
+        <div class="marquee-item brand-roda">Roda</div>
+        <div class="marquee-item brand-hok">HOK</div>
+        <div class="marquee-item brand-akron">Akron</div>
+        <div class="marquee-item brand-yamalube">Yamalube</div>
+        <div class="marquee-item brand-sayto">sayto</div>
+        <div class="marquee-item brand-honda">Honda</div>
+        <div class="marquee-item brand-italika">Italika</div>
+        <div class="marquee-item brand-yamaha">Yamaha</div>
+        <div class="marquee-item brand-suzuki">Suzuki</div>
+        <div class="marquee-item brand-ngk">NGK</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-container">
+      
+      <!-- Columna Marca -->
+      <div class="footer-brand-column">
+        <a href="#" class="logo">
+          <div class="logo-icon"></div>
+          HBO<span>Motos</span>
+        </a>
+        <p class="footer-description">
+          Tu destino premium para refacciones y accesorios de motocicletas. Nos enfocamos en calidad, rendimiento y servicio al instante.
+        </p>
+        <div class="social-links">
+          <a 
+            href="https://www.facebook.com/people/HboMotos-Refacciones/61554970590201/?mibextid=ZbWKwL" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="social-btn" 
+            title="Facebook Oficial"
+          >
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a 
+            href="https://wa.me/528182714610" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="social-btn" 
+            title="WhatsApp de Soporte"
+          >
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna Enlaces Rápidos -->
+      <div class="footer-column">
+        <h4>Navegación</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#articulos">Artículos</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#contacto">Contacto y Horarios</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna Horarios -->
+      <div class="footer-column">
+        <h4>Horarios</h4>
+        <ul class="footer-links">
+          <li><strong>Lunes a Viernes:</strong> 9:00 AM - 7:00 PM</li>
+          <li><strong>Sábados:</strong> 9:00 AM - 5:00 PM</li>
+          <li><strong>Domingos:</strong> Cerrado</li>
+        </ul>
+      </div>
+
+      <!-- Columna Contacto -->
+      <div class="footer-column">
+        <h4>Contacto</h4>
+        <ul class="contact-info-list">
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>
+              <a 
+                href="https://maps.google.com/?q=Av.+Portal+de+San+Francisco+S/N,+entre+Berlín+y+Amsterdam,+66086+Cdad.+Gral.+Escobedo,+N.L." 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                Av. Portal de Sn Fco, Av. Portal de San Francisco S/N, entre Berlín y Amsterdam, 66086 Cdad. Gral. Escobedo, N.L.
+              </a>
+            </span>
+          </li>
+          <li>
+            <i class="fa-solid =fa-phone"></i>
+            <span>Teléfono: <a href="tel:8182714610">818.271.4610</a></span>
+          </li>
+          <li>
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp: <a href="https://wa.me/528182714610" target="_blank" rel="noopener noreferrer">818.271.4610</a></span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 HBO Motos. Todos los derechos reservados.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Términos de Servicio</a>
+        <a href="#">Política de Privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
